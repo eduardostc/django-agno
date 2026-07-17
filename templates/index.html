@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palieduca - Portal de Cuidados Paliativos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e5e48;
+            --primary-light: #2d8a6a;
+            --accent: #e9af43;
+            --text: #2c3e50;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Top Bar / Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e5e48ea 0%, #164736f2 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .badge-academic {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Main Content Grid */
+        .main-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 900px) {
+            .main-container {
+                grid-template-columns: 1.4fr 1fr;
+            }
+        }
+
+        /* Institutional Content Sections */
+        .info-section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .info-section h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .info-section p {
+            margin-bottom: 1rem;
+            color: #5a6a7a;
+        }
+
+        /* Section Cards Preview (Apresentação, Módulos, Biblioteca) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card-preview {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: var(--bg-light);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-preview h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interactive RAG Form Component */
+        .rag-container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(30, 94, 72, 0.05);
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 6rem;
+        }
+
+        .rag-container h2 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .rag-container .subtitle {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+        }
+
+        .rag-form textarea {
+            width: 100%;
+            height: 120px;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-light);
+            font-size: 0.95rem;
+            resize: none;
+            transition: border-color 0.2s, background-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .rag-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background-color: var(--white);
+        }
+
+        .rag-form button {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .rag-form button:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* AI Response Block */
+        .response-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--primary-light);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .response-box strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .response-box p {
+            font-size: 0.95rem;
+            color: #233242;
+            white-space: pre-wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Barra de Navegação -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Palieduca</a>
+            <nav>
+                <a href="#apresentacao">Apresentação</a>
+                <a href="#modulos">Módulos</a>
+                <a href="#biblioteca">Biblioteca</a>
+                <a href="#consulta">Consulta Inteligente</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Hero Principal -->
+    <section class="hero">
+        <div class="hero-container">
+            <span class="badge-academic">Projeto de Tese de Doutorado</span>
+            <h1>Portal de Conhecimento e Suporte sobre Cuidados Paliativos</h1>
+            <p>Sistematização de saberes, metodologias ativas e práticas humanizadas de cuidado na enfermagem e no amparo às famílias.</p>
+        </div>
+    </section>
+
+    <!-- Corpo Principal do Site -->
+    <main class="main-container">
+        
+        <!-- Coluna da Esquerda: Conteúdos Institucionais (Modelos estruturados) -->
+        <div class="content-column">
+            
+            <section id="apresentacao" class="info-section">
+                <h2>Apresentação do Projeto</h2>
+                <p>Este portal é um espaço interativo voltado à sistematização de saberes, metodologias ativas e práticas humanizadas de cuidado na enfermagem. Aqui, a teoria e a sensibilidade se encontram para transformar o ensino em saúde e o suporte contínuo.</p>
+                <p><em>[Espaço reservado para o texto descritivo oficial da tese, detalhando os objetivos, a justificativa e o impacto social da pesquisa sobre a qualidade de vida dos pacientes e cuidadores.]</em></p>
+                
+                <div class="cards-grid">
+                    <div class="card-preview">
+                        <h3>Apresentação</h3>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem;">Visão geral da pesquisa e fundamentação teórica.</p>
+                    </div>
+                    <div class="card-preview">
+                        <h3>Módulos</h3>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem;">Trilhas pedagógicas organizadas para capacitação.</p>
+                    </div>
+                    <div class="card-preview">
+                        <h3>Biblioteca</h3>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem;">Acervo e diretrizes científicas consolidadas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="modulos" class="info-section">
+                <h2>Módulos de Aprendizagem</h2>
+                <p>Em breve, nesta seção estarão estruturadas as unidades didáticas focadas no acolhimento, manejo de sintomas, comunicação de notícias difíceis e o papel da enfermagem na terminalidade com dignidade.</p>
+                <p>As trilhas serão baseadas em metodologias ativas, permitindo que profissionais e familiares naveguem por cenários práticos do dia a dia da assistência paliativa.</p>
+            </section>
+
+            <section id="biblioteca" class="info-section">
+                <h2>Biblioteca e Diretrizes</h2>
+                <p>Espaço reservado para a disponibilização de manuais técnicos, artigos científicos produzidos ao longo da pesquisa, e o documento base que alimenta a nossa inteligência de busca.</p>
+            </section>
+
+        </div>
+
+        <!-- Coluna da Direita: Formulário de IA Inteligente (Fixo na Rolagem) -->
+        <div id="consulta" class="sidebar-column">
+            <div class="rag-container">
+                <h2>Consulta ao Cidadão</h2>
+                <p class="subtitle">Faça perguntas diretamente ao documento de diretrizes e teses do portal através da nossa Inteligência Artificial.</p>
+                
+                <form method="POST" class="rag-form">
+                    {% csrf_token %}
+                    <textarea name="pergunta" placeholder="Ex: Quais são os pilares do acolhimento familiar em cuidados paliativos?" required></textarea>
+                    <button type="submit">Enviar Pergunta</button>
+                </form>
+
+                <!-- Bloco de Resposta Condicional do Django -->
+                {% if resposta %}
+                    <div class="response-box">
+                        <strong>Resposta do Assistente Palieduca:</strong>
+                        <p>{{ resposta }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé Institucional -->
+    <footer>
+        <p>&copy; 2026 Palieduca — Desenvolvimento e Pesquisa de Doutorado em Enfermagem.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.6;">Recife, PE</p>
+    </footer>
+
+</body>
+</html>
